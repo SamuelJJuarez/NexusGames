@@ -1,0 +1,329 @@
+Actúa como desarrollador web full stack experto en PHP, MySQL, HTML, CSS nativo y JavaScript. Necesito que desarrolles un proyecto final de Programación Web basado en los documentos de análisis, diseño, base de datos SQL y rúbrica que te proporcioné.
+
+OBJETIVO DEL PROYECTO
+Desarrollar una aplicación web completa llamada “Nexus Gaming” o “Tienda Gamer”, enfocada en la venta y gestión de videojuegos, consolas y accesorios. El sistema debe permitir a usuarios consultar productos, registrarse, iniciar sesión, agregar productos al carrito, confirmar pedidos y consultar su historial. También debe permitir a administradores gestionar productos, usuarios y pedidos.
+
+TECNOLOGÍAS OBLIGATORIAS
+- Frontend: HTML5, CSS nativo y JavaScript.
+- No usar Bootstrap ni frameworks visuales.
+- Backend: PHP puro con programación orientada a objetos.
+- Base de datos: MySQL.
+- Servidor local: XAMPP/Apache.
+- Debe quedar preparado para poder desplegarse posteriormente en un servidor externo con HTTPS.
+- Usar arquitectura MVC real.
+
+BASE DE DATOS
+Usa exactamente la base de datos proporcionada en el archivo SQL.
+La base de datos se llama: tienda_gamer.
+Respeta las tablas existentes:
+- roles
+- usuarios
+- categorias
+- plataformas
+- productos
+- imagenes_producto
+- carritos
+- detalle_carrito
+- metodos_pago
+- pedidos
+- detalle_pedido
+
+No cambies la estructura principal de la base de datos sin justificarlo. Si necesitas agregar algún campo menor para mejorar el funcionamiento, explícame primero por qué. Las contraseñas deben guardarse con password_hash() y validarse con password_verify().
+
+ARQUITECTURA OBLIGATORIA
+Implementa una estructura MVC organizada de la siguiente forma:
+
+/config
+  Database.php
+  config.php
+
+/app
+  /controllers
+    HomeController.php
+    AuthController.php
+    ProductoController.php
+    CarritoController.php
+    PedidoController.php
+    AdminController.php
+    UsuarioController.php
+    ApiController.php
+
+  /models
+    Usuario.php
+    Producto.php
+    Categoria.php
+    Plataforma.php
+    Carrito.php
+    Pedido.php
+    DetallePedido.php
+    MetodoPago.php
+
+  /views
+    /layouts
+      header.php
+      footer.php
+      navbar.php
+      admin_sidebar.php
+    /auth
+      login.php
+      registro.php
+    /home
+      index.php
+    /catalogo
+      index.php
+      detalle.php
+    /carrito
+      index.php
+    /pedidos
+      historial.php
+      detalle.php
+    /admin
+      dashboard.php
+      productos.php
+      producto_form.php
+      usuarios.php
+      pedidos.php
+      pedido_detalle.php
+
+/public
+  /assets
+    /css
+      styles.css
+      responsive.css
+    /js
+      main.js
+      catalogo.js
+      carrito.js
+      validaciones.js
+      admin.js
+    /img
+      productos/
+      logo/
+  index.php
+
+/routes
+  web.php
+  api.php
+
+/.htaccess
+/README.md
+
+PATRONES DE DISEÑO
+Para cumplir la rúbrica, además de MVC y arquitectura en capas, implementa por lo menos dos patrones de diseño:
+1. Singleton para la conexión a base de datos en Database.php.
+2. DAO/Repository en los modelos para separar consultas SQL de los controladores.
+Opcionalmente puedes usar Front Controller en public/index.php para centralizar las rutas.
+
+FUNCIONALIDADES DEL SISTEMA
+
+1. Página de inicio
+- Mostrar banner principal con estética gamer.
+- Mostrar productos destacados.
+- Mostrar categorías principales: videojuegos, consolas y accesorios.
+- Incluir navegación clara hacia catálogo, login, registro y carrito.
+- Debe ser responsiva.
+
+2. Registro de usuarios
+- Formulario con nombre, apellido, correo, teléfono y contraseña.
+- Validar campos vacíos.
+- Validar formato de correo.
+- Validar correo único.
+- Encriptar contraseña con password_hash().
+- Asignar rol Cliente por defecto.
+- Mostrar mensajes visuales de error o éxito.
+
+3. Inicio de sesión
+- Validar correo y contraseña.
+- Crear sesión PHP.
+- Guardar en sesión: id_usuario, nombre, correo, rol y autenticado.
+- Redireccionar según rol:
+  - Cliente: catálogo o inicio.
+  - Administrador: dashboard administrativo.
+- Implementar cierre de sesión seguro.
+
+4. Seguridad y control de acceso
+- Usar session_start().
+- Proteger rutas privadas.
+- Solo usuarios autenticados pueden usar carrito y generar pedidos.
+- Solo administradores pueden entrar al panel administrativo.
+- Evitar acceso directo a vistas privadas.
+- Validar permisos antes de ejecutar acciones.
+- Sanitizar entradas.
+- Usar consultas preparadas con PDO.
+- No mostrar errores sensibles de base de datos al usuario final.
+
+5. Catálogo de productos
+- Mostrar productos activos con imagen principal, nombre, precio, categoría, plataforma y stock.
+- Permitir búsqueda por nombre en tiempo real usando JavaScript y manipulación del DOM.
+- Permitir filtros por categoría y plataforma.
+- Permitir ordenar por precio o nombre.
+- Mostrar botón “Ver detalles”.
+- Mostrar botón “Agregar al carrito” solo si hay stock.
+- Si no hay stock, mostrar “Sin stock”.
+
+6. Detalle de producto
+- Mostrar imagen grande.
+- Mostrar nombre, descripción, precio, stock, categoría y plataforma.
+- Permitir seleccionar cantidad.
+- Validar que la cantidad no exceda el stock.
+- Permitir agregar al carrito si el usuario inició sesión.
+
+7. Carrito de compras
+- Solo accesible para usuarios autenticados.
+- Permitir agregar productos.
+- Permitir eliminar productos.
+- Permitir modificar cantidades.
+- Calcular subtotal y total automáticamente.
+- Usar JavaScript para actualizar totales dinámicamente en el DOM.
+- Validar stock antes de guardar cambios.
+- No permitir confirmar pedido si el carrito está vacío.
+
+8. Pedidos
+- Permitir confirmar compra desde el carrito.
+- Solicitar método de pago simulado usando la tabla metodos_pago.
+- Registrar pedido en la tabla pedidos.
+- Registrar productos en detalle_pedido.
+- Descontar stock automáticamente.
+- Vaciar carrito después de confirmar pedido.
+- Permitir al cliente consultar historial de pedidos.
+- Permitir ver detalle de cada pedido.
+
+9. Panel administrativo
+- Solo accesible para rol Administrador.
+- Dashboard con tarjetas/resumen:
+  - Total de productos.
+  - Total de usuarios.
+  - Total de pedidos.
+  - Productos con bajo stock.
+- Gestión de productos:
+  - Crear producto.
+  - Editar producto.
+  - Eliminar o desactivar producto.
+  - Administrar stock.
+  - Subir/asignar imagen del producto.
+  - Validar que precio sea mayor a cero.
+  - Validar que stock sea mayor o igual a cero.
+- Gestión de usuarios:
+  - Ver usuarios.
+  - Activar/desactivar usuarios.
+  - Cambiar rol si es necesario.
+  - Eliminar usuarios solo si no rompe la integridad.
+- Gestión de pedidos:
+  - Ver todos los pedidos.
+  - Filtrar por estado.
+  - Ver detalle.
+  - Cambiar estado del pedido: Pendiente, Pagado, Enviado, Entregado, Cancelado.
+
+10. Servicios / Interoperabilidad
+Para cumplir la rúbrica, crea por lo menos dos servicios propios tipo API REST en PHP que devuelvan JSON:
+- GET /api/productos: devuelve productos con filtros opcionales por búsqueda, categoría y plataforma.
+- GET /api/producto/{id}: devuelve detalle de un producto.
+- POST /api/carrito/agregar: agrega producto al carrito.
+- GET /api/pedidos/usuario: devuelve historial del usuario autenticado.
+Implementa al menos dos de estos servicios de forma funcional y documenta cómo probarlos.
+
+FRONTEND Y DISEÑO VISUAL
+El diseño debe ser moderno, responsivo y con estética gamer.
+Usa CSS nativo con:
+- Flexbox.
+- CSS Grid.
+- Media queries.
+- Hover effects.
+- Sombras.
+- Bordes redondeados.
+- Tarjetas de productos.
+- Navbar responsive.
+- Menú móvil.
+
+Paleta sugerida:
+- Fondo principal: #121212
+- Tarjetas/contenedores: #2A2A2A
+- Botones/enlaces: #1E90FF
+- Elementos destacados: #00FF7F
+- Texto principal: #FFFFFF
+
+Tipografías sugeridas:
+- Montserrat para títulos.
+- Open Sans o Arial para contenido.
+
+El aspecto visual debe mantenerse consistente en todas las páginas.
+
+MANIPULACIÓN DEL DOM CON JAVASCRIPT
+Implementa JavaScript real y visible en el proyecto:
+- Menú responsive.
+- Búsqueda de productos en tiempo real.
+- Filtros dinámicos.
+- Validación de formularios del lado del cliente.
+- Actualización dinámica del total del carrito.
+- Alertas visuales o modales de confirmación.
+- Contador del carrito en navbar.
+El JavaScript debe estar separado en archivos dentro de /public/assets/js.
+
+CRITERIOS DE LA RÚBRICA QUE DEBE CUMPLIR
+Asegúrate de cumplir al nivel “Excelente”:
+- Maquetación responsiva.
+- Aspecto visual consistente con imágenes, colores y fuentes adecuadas.
+- Navegabilidad clara.
+- Sesiones PHP para control de acceso.
+- Autenticación simple funcional.
+- Preparación para HTTPS en despliegue externo.
+- Manipulación del DOM con JavaScript.
+- Backend en MVC y en capas.
+- Al menos dos patrones de diseño.
+- Diagramas UML ya considerados en la estructura.
+- Programación orientada a objetos.
+- Por lo menos dos servicios propios.
+- Persistencia con más de 5 tablas.
+- Proyecto listo para despliegue externo.
+
+ENTREGABLES QUE DEBES GENERAR
+1. Código completo del proyecto.
+2. Archivos PHP organizados por MVC.
+3. CSS nativo responsivo.
+4. JavaScript modular.
+5. Conexión PDO a MySQL.
+6. Archivo README.md con:
+   - Descripción del proyecto.
+   - Tecnologías usadas.
+   - Requisitos de instalación.
+   - Pasos para importar la base de datos.
+   - Pasos para ejecutar en XAMPP.
+   - Usuario administrador de prueba.
+   - Usuario cliente de prueba.
+   - Endpoints API disponibles.
+   - Evidencia de cumplimiento de la rúbrica.
+7. Archivo .htaccess para rutas amigables si es posible.
+8. Comentarios breves en partes importantes del código.
+
+FORMA DE TRABAJO
+Antes de generar código, realiza primero:
+1. Un análisis breve de la base de datos.
+2. Una propuesta de estructura de carpetas.
+3. Una lista de módulos.
+4. Un checklist de cumplimiento de la rúbrica.
+Después genera el proyecto por partes:
+- Primero configuración y conexión.
+- Luego modelos.
+- Luego controladores.
+- Luego vistas.
+- Luego CSS.
+- Luego JavaScript.
+- Luego servicios API.
+- Finalmente README y checklist de pruebas.
+
+RESTRICCIONES
+- No uses Laravel, React, Vue, Bootstrap ni frameworks externos.
+- No cambies el enfoque del proyecto.
+- No omitas carrito, pedidos ni panel de administración.
+- No guardes contraseñas en texto plano.
+- No hagas consultas SQL concatenando directamente datos del usuario.
+- No dejes páginas administrativas accesibles sin sesión.
+- No generes código incompleto; cada módulo debe ser funcional.
+
+Al finalizar, dime:
+- Qué archivos se crearon.
+- Cómo ejecutar el proyecto en XAMPP.
+- Qué usuario administrador debo usar.
+- Qué usuario cliente debo usar.
+- Qué criterios de la rúbrica quedan cubiertos.
+- Qué faltaría hacer manualmente para el despliegue externo con HTTPS.

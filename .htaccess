@@ -1,0 +1,18 @@
+<IfModule mod_rewrite.c>
+    RewriteEngine On
+    
+    # Evitar bucles de redirección
+    RewriteCond %{ENV:REDIRECT_STATUS} ^$
+    
+    # Permitir acceso directo a archivos estáticos existentes dentro de public/
+    RewriteCond %{REQUEST_FILENAME} -f
+    RewriteRule ^(.*)$ - [L]
+    
+    # Redireccionar el directorio raíz a public/index.php
+    RewriteRule ^$ public/index.php [L]
+    
+    # Si el archivo o carpeta real no existe en la raíz, redirigir a public/index.php
+    RewriteCond %{REQUEST_FILENAME} !-f
+    RewriteCond %{REQUEST_FILENAME} !-d
+    RewriteRule ^(.*)$ public/index.php?url=$1 [QSA,L]
+</IfModule>

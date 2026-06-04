@@ -1,0 +1,225 @@
+/**
+ * Nexus Gaming - Hoja de Estilos de Responsividad (Media Queries)
+ */
+
+/* ==========================================================================
+   MEDIA QUERY PARA TABLETS Y MENORES (992px)
+   ========================================================================== */
+@media screen and (max-width: 992px) {
+    /* Layout de administración */
+    .admin-layout {
+        flex-direction: column;
+    }
+    
+    .admin-sidebar {
+        width: 100%;
+        border-right: none;
+        border-bottom: 1px solid var(--border-color);
+        padding: 20px;
+    }
+
+    .admin-content {
+        padding: 30px 20px;
+    }
+
+    /* Grillas y layouts */
+    .detail-grid {
+        grid-template-columns: 1fr;
+        gap: 40px;
+    }
+
+    .cart-grid, .order-detail-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .cart-summary-panel, .order-billing-panel {
+        margin-top: 20px;
+    }
+
+    .summary-card {
+        position: static;
+    }
+
+    /* Footer */
+    .footer-container {
+        grid-template-columns: 1fr 1fr;
+        gap: 30px;
+    }
+}
+
+/* ==========================================================================
+   MEDIA QUERY PARA MÓVILES GRANDES (768px)
+   ========================================================================== */
+@media screen and (max-width: 768px) {
+    /* Navbar Responsiva Móvil */
+    .mobile-toggle {
+        display: flex;
+    }
+
+    .main-nav {
+        position: absolute;
+        top: 100%;
+        left: 0;
+        width: 100%;
+        background-color: var(--bg-darker);
+        border-bottom: 1px solid var(--border-color);
+        padding: 20px 0;
+        display: none;
+        box-shadow: 0 10px 15px rgba(0, 0, 0, 0.5);
+    }
+
+    /* Activa menú móvil */
+    .main-nav.mobile-active {
+        display: block;
+    }
+
+    .nav-links {
+        flex-direction: column;
+        width: 100%;
+        gap: 15px;
+    }
+
+    .nav-links li {
+        width: 90%;
+        text-align: center;
+    }
+
+    .nav-link {
+        justify-content: center;
+        width: 100%;
+        padding: 12px;
+    }
+
+    .nav-link-btn {
+        display: flex;
+        justify-content: center;
+        width: 100%;
+        padding: 12px;
+    }
+
+    .user-menu-item {
+        width: 100%;
+    }
+
+    .user-profile-trigger {
+        justify-content: center;
+        padding: 12px;
+    }
+
+    .user-dropdown {
+        position: static;
+        width: 100%;
+        margin-top: 5px;
+        box-shadow: none;
+        background: rgba(255, 255, 255, 0.02);
+    }
+
+    /* Hero Banner */
+    .hero-title {
+        font-size: 2.5rem;
+    }
+
+    .hero-subtitle {
+        font-size: 1rem;
+    }
+
+    .hero-content {
+        margin-left: 5%;
+        text-align: center;
+    }
+
+    .hero-actions {
+        justify-content: center;
+    }
+
+    /* Footer */
+    .footer-container {
+        grid-template-columns: 1fr;
+        gap: 30px;
+    }
+
+    /* Secciones de Inicio */
+    .section-header h2 {
+        font-size: 1.8rem;
+    }
+
+    /* Detalle de producto */
+    .product-title-detail {
+        font-size: 2rem;
+    }
+
+    .main-image-viewport {
+        height: 320px;
+    }
+
+    /* Cart item card responsive */
+    .cart-item-card {
+        flex-direction: column;
+        text-align: center;
+        padding: 25px;
+    }
+
+    .cart-item-img-container {
+        margin: 0 auto;
+    }
+
+    .cart-item-subtotal {
+        text-align: center;
+        min-width: auto;
+    }
+
+    /* Detalle del pedido cliente */
+    .order-header-card {
+        flex-direction: column;
+        gap: 15px;
+        text-align: center;
+    }
+    
+    .order-header-card .header-card-status {
+        text-align: center;
+    }
+
+    .order-item-card-row {
+        flex-direction: column;
+        text-align: center;
+        gap: 15px;
+    }
+
+    .item-img-container {
+        margin: 0 auto;
+    }
+
+    .order-item-card-row div[style*="display: flex"] {
+        flex-direction: column;
+        align-items: center;
+        gap: 15px !important;
+    }
+}
+
+/* ==========================================================================
+   MEDIA QUERY PARA MÓVILES PEQUEÑOS (480px)
+   ========================================================================== */
+@media screen and (max-width: 480px) {
+    .hero-title {
+        font-size: 2rem;
+    }
+
+    .btn {
+        padding: 10px 16px;
+        font-size: 0.8rem;
+    }
+
+    .btn-large {
+        padding: 12px 20px;
+        font-size: 0.9rem;
+    }
+
+    .auth-card {
+        padding: 25px 20px;
+    }
+
+    .form-row {
+        flex-direction: column;
+        gap: 0 !important;
+    }
+}
